@@ -49,7 +49,9 @@ Files at the workspace root, following this contract exactly:
 - `train.py` and `evaluate.py` MUST run their work under `if __name__ == "__main__":`.
   The workspace defaults multiprocessing to forkserver (so DataLoader workers
   cannot deadlock), and forkserver re-imports the main module in each worker.
-- `tests/test_smoke.py` — imports `model.py` and runs `train.py --help` /
+{% if lock_evaluator %}- `evaluate.py` is LOCKED after the baseline: never modify it in a hill-climb
+  experiment. An experiment that changes it is refused and reverted, whatever it scores.
+{% endif %}- `tests/test_smoke.py` — imports `model.py` and runs `train.py --help` /
   `evaluate.py --help` via subprocess (asserts exit 0). It must NOT run real training.
 
 When the code is written and imports cleanly (`python -c "import model"` and the
